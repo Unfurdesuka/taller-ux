@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestor de notas accesible rediseñado bajo heurísticas de usabilidad y leyes UX.">
+  <title>App Notas — Gestor Accesible</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main class="tarjeta">
+    <header class="encabezado">
+      <h1>Mis Notas</h1>
+      <p class="ayuda">Organiza tus pendientes. Escribe un título y contenido para habilitar el guardado.</p>
+      <img src="img/banner.png" alt="Estudiantes programando en el laboratorio">
+    </header>
+
+    <form id="formulario-nota" novalidate>
+      <fieldset>
+        <legend>Nueva nota</legend>
+
+        <label for="titulo">Título de la nota</label>
+        <input
+          id="titulo"
+          name="titulo"
+          type="text"
+          placeholder="Ej. Entregar laboratorio UX"
+          maxlength="60"
+          required
+        >
+
+        <label for="contenido">Detalle o descripción</label>
+        <textarea
+          id="contenido"
+          name="contenido"
+          rows="3"
+          placeholder="Escribe aquí los detalles de tu nota..."
+          required
+        ></textarea>
+      </fieldset>
+
+      <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+
+      <div id="barra-deshacer" class="barra-deshacer" hidden>
+        <span>¿Eliminaste la nota por error?</span>
+        <button type="button" id="btn-deshacer" class="boton-deshacer">Deshacer</button>
+      </div>
+
+      <div class="acciones">
+        <button type="submit" id="btn-guardar" class="boton-principal" disabled>
+          Guardar nota
+        </button>
+        <button type="button" id="btn-vaciar" class="boton-secundario" disabled>
+          Vaciar todas
+        </button>
+      </div>
+    </form>
+
+    <section class="seccion-lista" aria-labelledby="subtitulo-lista">
+      <div class="lista-cabecera">
+        <h2 id="subtitulo-lista">Notas guardadas</h2>
+        <span id="contador" class="contador">0 notas</span>
+      </div>
+
+      <ul id="lista-notas" class="lista-notas"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

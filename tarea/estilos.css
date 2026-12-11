@@ -1,0 +1,249 @@
+:root {
+  --color-primario: #0b5cad;
+  --color-primario-hover: #084785;
+  --color-texto: #1f2933;
+  --color-suave: #475569;
+  --color-borde: #94a3b8;
+  --color-fondo: #f4f6f8;
+  --color-superficie: #ffffff;
+  --color-error: #b42318;
+  --color-exito: #067647;
+  --color-foco: #f59e0b;
+  --espacio: 16px;
+  --radio: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: var(--espacio);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+.tarjeta {
+  max-width: 540px;
+  margin: calc(var(--espacio) * 2) auto;
+  padding: calc(var(--espacio) * 2);
+  background: var(--color-superficie);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  font-size: 28px;
+  margin: 0 0 4px;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.ayuda {
+  color: var(--color-suave);
+  margin: 0 0 calc(var(--espacio) * 1.5);
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 var(--espacio);
+}
+
+legend {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 12px 0 4px;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-superficie);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.acciones {
+  display: flex;
+  gap: var(--espacio);
+  flex-wrap: wrap;
+}
+
+button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: var(--radio);
+  cursor: pointer;
+}
+
+img{
+    width: 100%;
+    border-radius: 5px;
+}
+
+.boton-principal {
+  flex: 1;
+  background: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  font-weight: bold;
+}
+
+.boton-principal:hover:not(:disabled) {
+  background: var(--color-primario-hover);
+}
+
+.boton-principal:disabled,
+.boton-secundario:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.boton-secundario {
+  background: transparent;
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  font-weight: bold;
+}
+
+.boton-secundario:hover:not(:disabled) {
+  background: var(--color-fondo);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.mensaje {
+  min-height: 24px;
+  margin: 0 0 var(--espacio);
+  font-weight: bold;
+}
+
+.mensaje.error {
+  color: var(--color-error);
+}
+
+.mensaje.exito {
+  color: var(--color-exito);
+}
+
+.mensaje.info {
+  color: var(--color-primario);
+}
+
+.barra-deshacer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: var(--espacio);
+  background: #eff6ff;
+  border: 1px solid var(--color-primario);
+  border-radius: var(--radio);
+}
+
+.barra-deshacer[hidden] {
+  display: none;
+}
+
+.boton-deshacer {
+  background: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  font-weight: bold;
+  padding: 8px 16px;
+}
+
+.seccion-lista {
+  margin-top: calc(var(--espacio) * 2);
+  padding-top: var(--espacio);
+  border-top: 1px solid var(--color-borde);
+}
+
+.lista-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--espacio);
+}
+
+.contador {
+  font-weight: bold;
+  color: var(--color-suave);
+}
+
+.lista-notas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio);
+}
+
+.item-nota {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--espacio);
+  padding: var(--espacio);
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.nota-texto h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.nota-texto p {
+  margin: 0;
+  color: var(--color-texto);
+}
+
+.boton-eliminar {
+  background: #ffffff;
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  font-weight: bold;
+  padding: 8px 14px;
+}
+
+.boton-eliminar:hover {
+  background: #fef2f2;
+}
+
+.vacio {
+  color: var(--color-suave);
+  text-align: center;
+  padding: var(--espacio);
+}
